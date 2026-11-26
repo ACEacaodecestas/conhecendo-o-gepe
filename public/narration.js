@@ -1,0 +1,8 @@
+export function createNarration(toggle,caption,onStatus){
+ let enabled=false,masterEnabled=true,activeText='',lastText='';const supported='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+ function stop(){if(supported)window.speechSynthesis.cancel();caption.hidden=true;}
+ function speak(text){lastText=text;if(!enabled||!masterEnabled||!text)return;stop();activeText=text;caption.textContent=text;caption.hidden=false;const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=.96;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang==='pt-BR')||voices.find(v=>v.lang.startsWith('pt'));if(voice)u.voice=voice;u.onend=()=>{if(activeText===text)caption.hidden=true;};u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error)){caption.hidden=false;onStatus('A voz não pôde ser reproduzida. As legendas e o texto continuam disponíveis.');}};speechSynthesis.speak(u);}
+ toggle.onclick=()=>{if(!supported){onStatus('Este navegador não oferece narração. As apresentações continuam disponíveis em texto.');return;}enabled=!enabled;toggle.setAttribute('aria-pressed',String(enabled));toggle.textContent=enabled?'Narração: ligada':'Narração: desligada';if(enabled)speak(lastText||'Narração ativada. As falas dos personagens serão lidas com legendas.');else{activeText='';stop();}};
+ window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+ return {speak,stop,setText:text=>lastText=text,setMasterEnabled(value){masterEnabled=!!value;if(!masterEnabled)stop();},get enabled(){return enabled;},get speaking(){return !!(supported&&masterEnabled&&enabled&&window.speechSynthesis.speaking);}};
+}

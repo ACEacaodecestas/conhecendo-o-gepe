@@ -1,0 +1,790 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#293a46;background:#d9e2df}*{box-sizing:border-box}body{margin:0;overflow:hidden}button,select{font:inherit;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #e8b45f;outline-offset:3px}[hidden]{display:none!important}#world{position:fixed;inset:0;width:100%;height:100%;touch-action:none}header{position:fixed;top:20px;left:24px;display:flex;align-items:center;gap:12px;background:#fffdf4eb;border:1px solid #fff;border-radius:12px;padding:10px 14px;box-shadow:0 3px 15px #233b4110}header strong{font:800 21px Manrope,sans-serif;color:#165a91}header span{font-size:11px;color:#6b7980}header button{border:1px solid #d6dfdf;background:none;color:#536a77;border-radius:50%;width:24px;height:24px;margin-left:8px}#cameraControls{position:fixed;right:24px;top:20px;display:flex;gap:7px}#cameraControls button,#cameraControls select,#assist button,#home{border:1px solid #e1e4de;background:#fffdf4ed;border-radius:9px;padding:11px 13px;color:#344e60;font-size:11px}#cameraControls button[aria-pressed=true]{background:#e2edf6;border-color:#94b9d8}#objective{position:fixed;top:78px;left:50%;transform:translateX(-50%);max-width:520px;background:#fffdf3eb;padding:9px 15px;border-radius:9px;font-size:12px;text-align:center;box-shadow:0 3px 12px #16344108;pointer-events:none}#location{position:fixed;bottom:22px;left:24px;font-size:12px;color:#304b5c;background:#fffdf3d9;padding:9px 13px;border-radius:8px}#crosshair{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:white;text-shadow:0 0 4px black;font:24px sans-serif;pointer-events:none}#prompt{position:fixed;bottom:35px;left:50%;transform:translateX(-50%);background:#fffdf4f2;box-shadow:0 4px 30px #15374b1a;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:13px;max-width:70vw;font-size:12px}#prompt button,.primary{background:#1c6194;color:white;border:0;border-radius:8px;padding:13px 16px;font-weight:600}#assist{position:fixed;left:24px;bottom:78px;display:flex;gap:6px}#mapButton{position:fixed;right:24px;bottom:20px;width:180px;border:1px solid #fff;background:#fffdf5f0;border-radius:14px;padding:11px;box-shadow:0 5px 30px #33454c15;text-align:left;color:#486171}.maptitle{font-size:9px;letter-spacing:1.2px;display:flex;justify-content:space-between}.maphint{font-size:8px;color:#78868a;display:block;text-align:center}#minimap{width:100%;display:block;margin:3px 0}dialog{border:1px solid #fff;background:#fffdf5;border-radius:20px;color:#314956;width:min(450px,calc(100% - 28px));padding:30px;box-shadow:0 25px 100px #17384930}dialog::backdrop{background:#17384950;backdrop-filter:blur(3px)}.eyebrow{font-size:9px;letter-spacing:1.5px;color:#6a8493;font-weight:700}h1{font:800 38px/1.16 Manrope,sans-serif;letter-spacing:-1.5px;margin:14px 0 20px}h2{font:800 27px/1.2 Manrope,sans-serif;letter-spacing:-.7px;margin:12px 0 18px}p{font-size:14px;line-height:1.7}ul{padding-left:17px;font-size:12px;line-height:2.1}.muted{font-size:10px;color:#829096;line-height:1.6}.primary{width:100%;font-size:13px;text-align:left}.speaker{font-size:12px;font-weight:700;color:#3279a7}.pending{background:#f1eddd;padding:12px;border-radius:8px;font-size:11px;line-height:1.5;color:#7a7867;margin:15px 0}#dialogActions{display:grid;gap:8px}.secondary,#lessonActions button{background:#eaf0f2;border:1px solid #d2dee3;color:#375568;border-radius:8px;padding:11px;font-size:12px}#lesson{position:fixed;right:24px;bottom:22px;width:370px;background:#fffdf5f5;padding:24px;border-radius:16px;box-shadow:0 5px 40px #203d4b24;max-height:68vh;overflow:auto}body.seated #mapButton{display:none}#lesson h2{font-size:23px}#lesson p{font-size:13px}#lesson small{display:block;font-size:9px;color:#879499;margin-top:14px}#lessonActions{display:flex;gap:7px;flex-wrap:wrap}#lessonActions .primary{background:#1c6194;color:white}#captions{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);width:min(540px,70vw);background:#172d3be8;color:#fff;padding:12px 17px;font-size:13px;line-height:1.6;border-radius:9px;pointer-events:none}body.seated #captions{left:24px;transform:none;width:min(430px,calc(100vw - 440px));bottom:142px}#mapDialog{width:min(880px,95vw);max-height:90vh}.mapheader{display:flex;justify-content:space-between;align-items:start}.mapheader button{background:none;border:0;font-size:20px;color:#55717f}.mapbody{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}#bigmap{width:100%;background:#f3f0e7;border-radius:10px}#rooms{display:grid;gap:5px;max-height:52vh;overflow:auto}#rooms button{display:flex;align-items:center;gap:8px;border:1px solid #dde4e5;background:#edf2f3;border-radius:7px;padding:9px;color:#35566c;font-size:11px;text-align:left}#rooms em{margin-left:auto;font-style:normal}#rooms button:disabled{opacity:.45;cursor:not-allowed}.dot{width:7px;height:7px;border-radius:2px}#touch{display:none;user-select:none}@media(max-width:850px){header{top:12px;left:12px;padding:8px 11px}header strong{font-size:18px}header span{font-size:9px}#cameraControls{top:63px;left:12px;right:12px;justify-content:center;gap:4px}#cameraControls button,#cameraControls select{padding:9px 7px;font-size:10px}#objective{top:110px;max-width:none;left:12px;right:12px;transform:none;font-size:10px;padding:8px}#mapButton{right:12px;bottom:15px;width:130px;padding:8px}#location{left:12px;bottom:15px;max-width:calc(100vw - 160px);font-size:10px}#touch{display:block;position:fixed;left:12px;bottom:65px;text-align:center}#touch button{width:39px;height:39px;margin:2px;background:#fffdf0da;border:1px solid #fff;border-radius:9px;color:#315c79;font-size:20px;touch-action:none}#prompt{bottom:210px;max-width:94vw;width:max-content;font-size:10px;padding:8px;gap:8px}#prompt button{font-size:11px;padding:10px}#assist{left:12px;bottom:170px}#assist button{font-size:10px;padding:10px}#lesson{left:12px;right:12px;bottom:15px;width:auto;max-height:47vh;padding:18px}#lesson h2{font-size:20px}#lesson p{font-size:12px}body.seated #touch,body.seated #location{display:none}body.seated #assist{top:151px;bottom:auto}body.seated #captions{left:12px;right:12px;width:auto;bottom:auto;top:198px;font-size:11px}#captions{bottom:265px;width:92vw;font-size:11px}.mapbody{grid-template-columns:1fr}#rooms{max-height:20vh;grid-template-columns:1fr 1fr}.mapheader h2{font-size:22px}#bigmap{max-height:35vh;object-fit:contain}#mapDialog{padding:18px}}
+
+/* Compact exploration HUD */
+#cameraControls[hidden],#objective[hidden],#receptionBubble[hidden]{display:none!important}#settingsToggle{position:fixed;top:20px;right:20px;z-index:12;width:44px;height:44px;font-size:22px;padding:0}#cameraControls{top:72px;right:20px;flex-direction:column;padding:12px;background:#fffdf0;box-shadow:0 8px 30px #0002}header{padding:12px 16px;border-radius:6px}header span{display:none}#objective{top:82px;font-size:13px;max-width:70vw;padding:10px 16px}#mapButton{width:142px;padding:8px;border-radius:6px}#minimap{width:122px;height:122px}.maphint{display:none}#location{font-size:12px;background:#162d3ac9;color:#fff;border-radius:3px;padding:8px 12px}#prompt{border-radius:5px;padding:8px;background:#162d3ad9;color:#fff}#promptText{font-size:12px}#receptionBubble{position:fixed;transform:translate(-50%,-100%);max-width:270px;width:65vw;background:#fffdf3;color:#243544;padding:12px 16px;border-radius:12px;box-shadow:0 6px 24px #0003;z-index:5;pointer-events:none;font-size:14px}#receptionBubble:after{content:'';position:absolute;bottom:-8px;left:50%;border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid #fffdf3}#lesson{max-height:65vh;overflow:auto}#lesson a{color:#155b9c}#conversation{max-width:480px}#captions{max-width:65vw} @media(max-width:600px){#mapButton{width:105px}#minimap{width:85px;height:85px}#objective{max-width:80vw;top:72px}#settingsToggle{top:12px;right:12px}#receptionBubble{font-size:12px;width:210px}}
+
+.npcName{position:fixed;transform:translate(-50%,-100%);padding:5px 12px;background:#124e83;color:#fff;border:1px solid #ffffffb3;border-radius:5px;font:700 18px/1.25 system-ui,sans-serif;white-space:nowrap;pointer-events:none;z-index:4;text-shadow:none}.npcName[hidden]{display:none!important}
+
+/* Voxel interface: crisp edges, broad centered dialogs and readable names. */
+.npcName{background:none;border:0;border-radius:0;padding:2px 5px;color:#fff;font:800 18px/1.25 system-ui,sans-serif;text-shadow:0 2px 2px #000,2px 0 2px #000,-2px 0 2px #000,0 -1px 2px #000}
+button,select{border-radius:0!important}dialog:not(#welcome),#lesson{border:4px solid #414b51;border-radius:0;background:#e5e1d4;box-shadow:inset 4px 4px #fff9,inset -4px -4px #8b887d,0 12px 0 #17222a55,0 24px 80px #0005;padding:30px;color:#243540}
+dialog:not(#welcome){width:min(700px,calc(100vw - 32px));max-height:85dvh;overflow:auto}#conversation{max-width:700px}
+/* Oferta de frutas: pequena, lateral e sem escurecer os personagens. */
+#conversation.fruit-dialog{position:fixed!important;inset:auto auto 18px 18px!important;
+ margin:0!important;width:min(365px,calc(100vw - 28px))!important;max-width:365px!important;
+ max-height:min(52dvh,360px)!important;overflow-y:auto;padding:14px 17px!important;
+ border-width:3px!important;z-index:35;box-sizing:border-box;
+ box-shadow:inset 2px 2px #fff9,0 8px 25px #0005!important;}
+#conversation.fruit-dialog #dialogLabel{font-size:10px!important;letter-spacing:.8px}
+#conversation.fruit-dialog #dialogTitle{font-size:21px!important;line-height:1.15!important;margin:7px 0!important}
+#conversation.fruit-dialog #speaker{font-size:14px!important;margin:3px 0!important}
+#conversation.fruit-dialog #dialogText{font-size:14px!important;line-height:1.35!important;margin:9px 0 13px!important}
+#conversation.fruit-dialog #dialogActions{display:flex!important;flex-wrap:wrap;gap:7px!important}
+#conversation.fruit-dialog #dialogActions button{flex:1 1 125px;min-width:0!important;min-height:35px!important;
+ font-size:13px!important;padding:8px 10px!important;border-width:2px!important}
+#conversation.fruit-dialog::backdrop{background:transparent!important;backdrop-filter:none!important}
+@media(max-width:700px){#conversation.fruit-dialog{left:auto!important;right:8px!important;
+ bottom:156px!important;width:min(315px,calc(100vw - 16px))!important;
+ max-height:44dvh!important;padding:11px 13px!important}
+ #conversation.fruit-dialog #dialogText{font-size:13px!important}
+ #conversation.fruit-dialog #dialogActions button{flex-basis:110px;font-size:12px!important}}#lesson{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(700px,calc(100vw - 32px));max-height:76dvh;z-index:15}#lesson h2{font-size:28px}#lesson p,dialog p{font-size:17px;line-height:1.65}#lesson .eyebrow,.eyebrow{font-size:11px;color:#526674}#lesson small{font-size:12px}#dialogActions,#lessonActions{display:grid;gap:12px}#lessonActions button,#dialogActions button,.coverMenu button{font-size:16px;min-height:48px;border:3px solid #37444e;box-shadow:inset 2px 2px #ffffff70,inset -2px -2px #0003;padding:12px 20px}button:hover{filter:brightness(1.09)}button:active{box-shadow:inset 2px 2px #0005!important}.primary,#lessonActions .primary{background:#36764a;color:white}.secondary,#lessonActions button{background:#c3c7c8;color:#25343b}.speaker{font-size:17px}.pending{border-radius:0}#lesson a{color:#154d7d}body.seated #captions{left:50%;transform:translateX(-50%);width:min(700px,90vw);bottom:8px;top:auto;z-index:20}#receptionBubble{border-radius:0;border:3px solid #465660;pointer-events:auto}#receptionBubble button{display:block;width:100%;margin-top:8px;padding:10px;background:#357449;color:#fff;border:2px solid #263b2d}
+#welcome{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;padding:0;background:#14252d;overflow:hidden}#welcome .cover{width:100%;height:100%;object-fit:contain;object-position:center top}#welcome .coverMenu{position:absolute;bottom:0;left:0;right:0;padding:18px 24px 12px;background:linear-gradient(transparent,#10232bf5 35%);display:flex;justify-content:center;flex-wrap:wrap;gap:12px}#welcome .coverMenu button{width:200px;text-align:center;font-weight:800;background:#bfc5c5;color:#172c36}#welcome .coverMenu .primary{background:#397844;color:white}#menuMessage{width:100%;margin:0;text-align:center;color:white!important;font-size:13px!important;text-shadow:0 1px 3px #000}#soundQuick{position:fixed;right:76px;top:20px;height:44px;border:2px solid #475957;background:#e5e1d4;padding:8px 12px;z-index:12;font-weight:700}#soundStatus{font-size:12px;max-width:230px;margin:2px 0}#dropPaper{background:#f8f5e9!important}#cameraControls{z-index:21;max-height:80vh;overflow:auto}body.menu-open>.npcName,body.menu-open>#receptionBubble{display:none!important}
+@media(max-width:600px){#lesson,dialog:not(#welcome){padding:20px}#lesson p,dialog p{font-size:15px}#lesson h2{font-size:23px}#welcome .coverMenu{gap:7px;padding:15px 10px 10px}#welcome .coverMenu button{width:auto;flex:1;padding:10px;font-size:14px}#soundQuick{right:65px;top:12px;font-size:12px}.npcName{font-size:15px}body.seated #assist{top:auto;bottom:16px;z-index:17}}
+/* Compact game dialogs: bigger copy, buttons sized to their labels. */
+#conversation,#lesson{width:min(510px,calc(100vw - 32px));max-width:510px;padding:22px;max-height:80dvh;border:3px solid #343b3e;box-shadow:inset 2px 2px #fff8,inset -2px -2px #7779,0 7px 0 #15202566}
+#conversation p,#lesson p{font-size:19px;line-height:1.5;margin:14px 0 18px}#conversation h2,#lesson h2{font-size:25px;margin:10px 0 12px}.speaker{font-size:18px}
+#dialogActions,#lessonActions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+#dialogActions button,#lessonActions button{width:auto;flex:0 1 auto;min-height:40px;max-width:100%;padding:9px 16px;text-align:center;font:700 16px/1.2 monospace;letter-spacing:-.25px;color:#fff;background:#686c6e;border:2px solid #25292b;box-shadow:inset 2px 2px #c2c6c8,inset -2px -2px #383c3e,0 2px 0 #182125;text-shadow:1px 2px #252a2c}
+#dialogActions .primary,#lessonActions .primary{background:#577450;box-shadow:inset 2px 2px #a5b99d,inset -2px -2px #32482d,0 2px 0 #182125}#dialogActions button:hover,#lessonActions button:hover{background:#75808c;border-color:#e1e6eb}
+@media(max-width:600px){#conversation,#lesson{padding:18px}#conversation p,#lesson p{font-size:18px}#dialogActions button,#lessonActions button{font-size:15px;padding:9px 12px}}
+
+#conversation.door-question{width:min(310px,calc(100vw - 28px));padding:15px;inset:auto 0 12vh;margin:0 auto;box-shadow:0 6px 20px #0005}#conversation.door-question::backdrop{background:transparent;backdrop-filter:none}#conversation.door-question h2{font-size:18px;margin:0 0 8px}#conversation.door-question p{font-size:17px;margin:8px 0 12px}#conversation.door-question .eyebrow,#conversation.door-question .speaker{display:none}#conversation.door-question button{font-size:15px;min-width:78px;padding:8px 15px}#conversation.door-question #dialogActions{justify-content:flex-end}
+
+#slidesViewer{position:fixed;inset:0;background:#090e17;z-index:20000;display:flex;flex-direction:column;width:100%;height:100dvh}#slidesViewer:fullscreen{height:100%;width:100%}.slidesToolbar{height:42px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:5px 10px;background:#111b29;color:white}.slidesToolbar button{background:#25364a;color:white;border:1px solid #718196;padding:5px 10px}.slidesToolbar a{color:#c7d9f0;margin-left:auto;font-size:12px}#slidesFrame{width:100%;flex:1;min-height:0;border:0;background:#090e17}body.slides-open .npcName{display:none!important}
+
+.npcSpeech{position:fixed;transform:translate(-50%,-100%);max-width:230px;width:max-content;padding:9px 12px;background:#fff8e9;color:#26313b;border:2px solid #504737;box-shadow:3px 3px 0 #0004;font:600 15px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none;z-index:5}.npcSpeech:after{content:'';position:absolute;left:50%;bottom:-8px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:7px solid #504737}.npcSpeech[hidden],body.menu-open .npcSpeech,body.slides-open .npcSpeech{display:none!important}@media(max-width:600px){.npcSpeech{max-width:180px;font-size:13px;padding:7px 9px}}
+
+/* GEPE V14 Fase A: seletor de qualidade sem alterar HUD ou estrutura */
+.graphicsControl{display:flex;align-items:center;gap:8px;color:#395567;font-size:11px;white-space:nowrap}.graphicsControl select{background:#fffdf4ed;color:#344e60;border:1px solid #e1e4de;border-radius:8px;padding:7px;font-size:11px}@media(max-width:850px){.graphicsControl{flex-direction:column;align-items:stretch;font-size:10px}}
+/* Fala flutuante de Hamilton e Vânia: mini balão sobre a cabeça, sem modal. */
+#receptionBubble.interactive-npc-bubble{
+ width:max-content!important;
+ max-width:min(260px,calc(100vw - 24px))!important;
+ min-width:170px!important;
+ box-sizing:border-box;
+ padding:10px 12px!important;
+ background:#f7f0db!important;
+ border:2px solid #36434c!important;
+ border-radius:8px!important;
+ box-shadow:0 5px 0 #24384275,0 10px 20px #0003!important;
+ color:#243540;
+ font:500 13px/1.38 system-ui,sans-serif;
+ text-align:left;
+ pointer-events:auto!important;
+ z-index:40!important;
+ transform:translate(-50%,-100%);
+}
+#receptionBubble.interactive-npc-bubble .npc-bubble-name{
+ display:block;
+ font-weight:800;
+ font-size:14px;
+ color:#185b8a;
+ margin-bottom:4px;
+}
+#receptionBubble.interactive-npc-bubble .npc-bubble-message{
+ font-size:13px;
+ line-height:1.34;
+ overflow-wrap:break-word;
+}
+#receptionBubble.interactive-npc-bubble .npc-bubble-actions{
+ display:flex;
+ gap:7px;
+ margin-top:9px;
+}
+#receptionBubble.interactive-npc-bubble .npc-bubble-actions button{
+ display:block;
+ flex:1;
+ width:auto;
+ min-height:32px;
+ padding:6px 8px;
+ margin:0;
+ color:#fff;
+ font-size:12px;
+ font-weight:700;
+ line-height:1.1;
+ white-space:normal;
+ border:2px solid #2d4234;
+ background:#37734a;
+ box-shadow:inset 1px 1px #ffffff60,inset -1px -1px #0003;
+ cursor:pointer;
+}
+#receptionBubble.interactive-npc-bubble .npc-bubble-actions button:last-child{
+ color:#273943;
+ background:#d4d9d8;
+ border-color:#617276;
+}
+#receptionBubble.interactive-npc-bubble::after{
+ bottom:-11px;
+ border-top:10px solid #f7f0db;
+}
+@media(max-width:600px){
+ #receptionBubble.interactive-npc-bubble{
+  min-width:150px!important;
+  max-width:min(225px,calc(100vw - 18px))!important;
+  padding:8px 10px!important;
+ }
+ #receptionBubble.interactive-npc-bubble .npc-bubble-message{font-size:12px}
+ #receptionBubble.interactive-npc-bubble .npc-bubble-actions button{font-size:11px}
+}
+/* Recepção do Hamilton: balão na cena, botões organizados, sem janela modal. */
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble{
+  width:min(296px,calc(100vw - 24px))!important;
+  max-width:min(296px,calc(100vw - 24px))!important;
+  min-width:0!important;
+  padding:12px 13px!important;
+  background:#f7f3e5!important;
+  border:2px solid #385468!important;
+  box-shadow:0 4px 0 #1a3d5880,0 12px 26px #0003!important;
+}
+#receptionBubble.welcome-npc-bubble .npc-bubble-name{
+  font-weight:850;
+  font-size:15px;
+  color:#225b81;
+  letter-spacing:.2px;
+}
+#receptionBubble.welcome-npc-bubble .npc-bubble-message{
+  font-size:13px;
+  line-height:1.36;
+}
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:6px;
+  margin-top:11px;
+}
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions button{
+  min-width:0;
+  min-height:34px;
+  width:100%;
+  padding:6px 6px;
+  font-size:11.5px;
+  overflow-wrap:break-word;
+  border-radius:4px!important;
+}
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions button:first-child{
+  grid-column:1 / -1;
+  background:#39744a;
+  color:#fff;
+  font-size:12.5px;
+}
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions button:nth-child(2){
+  background:#315f83;
+  color:#fff;
+  border-color:#1d435e;
+}
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions button:last-child{
+  background:#d5dad9;
+  color:#243744;
+  border-color:#75888e;
+}
+@media(max-width:600px){
+  #receptionBubble.interactive-npc-bubble.welcome-npc-bubble{
+    width:min(256px,calc(100vw - 20px))!important;
+    max-width:min(256px,calc(100vw - 20px))!important;
+    padding:10px 11px!important;
+  }
+  #receptionBubble.welcome-npc-bubble .npc-bubble-message{font-size:12px}
+}
+
+/* GEPE V9 - texto acessível para transmissão em TV, sem bloquear os personagens. */
+#receptionBubble {
+  width:clamp(300px, 24vw, 455px) !important;
+  max-width:min(455px,calc(100vw - 24px)) !important;
+  min-width:0 !important;
+  padding:15px 18px !important;
+  color:#20313b !important;
+  background:#fffaf0 !important;
+  font:750 clamp(18px, 1.45vw, 23px)/1.42 system-ui,sans-serif !important;
+  border:3px solid #344d5e !important;
+  box-shadow:0 5px 0 #1b3b4d88,0 12px 28px #0004 !important;
+}
+#receptionBubble.interactive-npc-bubble,
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble {
+  width:clamp(310px, 25vw, 465px) !important;
+  max-width:min(465px,calc(100vw - 24px)) !important;
+  min-width:0 !important;
+  padding:16px 19px !important;
+  background:#fffaf0 !important;
+  border:3px solid #344d5e !important;
+  box-shadow:0 5px 0 #1b3b4d88,0 12px 28px #0004 !important;
+  border-radius:8px !important;
+}
+#receptionBubble.interactive-npc-bubble .npc-bubble-name,
+#receptionBubble.welcome-npc-bubble .npc-bubble-name {
+  font-size:clamp(20px, 1.55vw, 27px) !important;
+  line-height:1.18 !important;
+  font-weight:900 !important;
+  color:#124e7c !important;
+  margin-bottom:8px !important;
+}
+#receptionBubble.interactive-npc-bubble .npc-bubble-message,
+#receptionBubble.welcome-npc-bubble .npc-bubble-message {
+  font-size:clamp(18px, 1.4vw, 23px) !important;
+  line-height:1.43 !important;
+  font-weight:650 !important;
+  color:#20313b !important;
+  overflow-wrap:break-word !important;
+}
+#receptionBubble.interactive-npc-bubble .npc-bubble-actions,
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions {
+  gap:9px !important;
+  margin-top:15px !important;
+}
+#receptionBubble.interactive-npc-bubble .npc-bubble-actions button,
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions button {
+  min-height:48px !important;
+  padding:10px 12px !important;
+  border:2px solid #244858 !important;
+  font-size:clamp(15px, 1.06vw, 19px) !important;
+  font-weight:850 !important;
+  line-height:1.23 !important;
+  text-shadow:none !important;
+}
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions button:first-child {
+  font-size:clamp(16px, 1.18vw, 20px) !important;
+}
+.npcSpeech {
+  min-width:0 !important;
+  width:max-content !important;
+  max-width:min(360px,calc(100vw - 24px)) !important;
+  padding:13px 17px !important;
+  color:#20313b !important;
+  background:#fff9ed !important;
+  font:800 clamp(17px, 1.3vw, 22px)/1.4 system-ui,sans-serif !important;
+  border:3px solid #3c5060 !important;
+  border-radius:8px !important;
+  text-align:center !important;
+  box-shadow:0 5px 0 #1b3b4d88,0 12px 24px #0003 !important;
+  z-index:20 !important;
+}
+#conversation:not(.door-question),
+#lesson {
+  width:min(720px,calc(100vw - 32px)) !important;
+  max-width:720px !important;
+  padding:clamp(20px, 2vw, 32px) !important;
+}
+#conversation h2,#lesson h2 {
+  font-size:clamp(26px, 2.05vw, 37px) !important;
+  line-height:1.2 !important;
+}
+#conversation p,#lesson p,
+#conversation .speaker,#lesson .speaker {
+  font-size:clamp(19px, 1.42vw, 25px) !important;
+  line-height:1.5 !important;
+  color:#213641 !important;
+}
+#dialogActions button,#lessonActions button {
+  font-size:clamp(15px, 1.12vw, 20px) !important;
+  font-weight:800 !important;
+  min-height:50px !important;
+}
+#captions {
+  width:min(760px,90vw) !important;
+  font-size:clamp(18px, 1.26vw, 22px) !important;
+  font-weight:700 !important;
+  line-height:1.45 !important;
+  color:#fff !important;
+  background:#142734f0 !important;
+  box-shadow:0 8px 22px #0005 !important;
+}
+@media (max-width:900px) {
+  #receptionBubble,
+  #receptionBubble.interactive-npc-bubble,
+  #receptionBubble.interactive-npc-bubble.welcome-npc-bubble {
+    width:min(320px,calc(100vw - 20px)) !important;
+    max-width:min(320px,calc(100vw - 20px)) !important;
+    padding:11px 13px !important;
+  }
+  #receptionBubble.interactive-npc-bubble .npc-bubble-name,
+  #receptionBubble.welcome-npc-bubble .npc-bubble-name {font-size:18px !important}
+  #receptionBubble.interactive-npc-bubble .npc-bubble-message,
+  #receptionBubble.welcome-npc-bubble .npc-bubble-message {font-size:15px !important}
+  #receptionBubble.interactive-npc-bubble .npc-bubble-actions button,
+  #receptionBubble.welcome-npc-bubble .npc-bubble-actions button,
+  #receptionBubble.welcome-npc-bubble .npc-bubble-actions button:first-child {
+    min-height:39px !important;font-size:13px !important;padding:8px !important;
+  }
+  .npcSpeech {max-width:min(245px,calc(100vw - 16px)) !important;font-size:15px !important;padding:9px 11px !important}
+  #conversation p,#lesson p {font-size:17px !important}
+  #conversation h2,#lesson h2 {font-size:25px !important}
+  #dialogActions button,#lessonActions button {font-size:15px !important}
+}
+
+/* V14: diálogos visíveis para TV, SEM janelas na frente dos personagens. */
+#socialCaption{
+ position:fixed;
+ left:50%;
+ bottom:clamp(105px,14vh,158px);
+ top:auto;
+ transform:translateX(-50%);
+ width:max-content;
+ max-width:min(730px,90vw);
+ padding:3px 12px;
+ margin:0;
+ background:transparent;
+ border:0;
+ box-shadow:none;
+ color:#fff;
+ font:800 clamp(17px,1.65vw,25px)/1.37 system-ui,sans-serif;
+ text-align:center;
+ text-wrap:balance;
+ text-shadow:0 2px 4px #14202f,2px 0 3px #14202f,-2px 0 3px #14202f,0 -1px 3px #14202f;
+ pointer-events:none;
+ z-index:22;
+}
+#socialCaption[hidden]{display:none!important}
+#receptionBubble.dock-npc-bubble,
+#receptionBubble.interactive-npc-bubble.dock-npc-bubble,
+#receptionBubble.welcome-npc-bubble.dock-npc-bubble{
+ position:fixed!important;
+ inset:auto 22px 104px auto!important;
+ top:auto!important;
+ left:auto!important;
+ right:22px!important;
+ bottom:104px!important;
+ transform:none!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+ width:min(345px,calc(100vw - 40px))!important;
+ max-width:min(345px,calc(100vw - 40px))!important;
+ min-width:0!important;
+ padding:12px 14px!important;
+ border:2px solid #415766!important;
+ border-radius:8px!important;
+ background:#fff9ecf5!important;
+ box-shadow:0 7px 19px #0004!important;
+ color:#253743!important;
+ font:700 16px/1.38 system-ui,sans-serif!important;
+ z-index:35!important;
+ pointer-events:auto!important;
+}
+#receptionBubble.dock-npc-bubble::after{display:none!important}
+#receptionBubble.dock-npc-bubble .npc-bubble-name{
+ font-size:19px!important;
+ margin-bottom:4px!important;
+}
+#receptionBubble.dock-npc-bubble .npc-bubble-message{
+ font-size:16px!important;line-height:1.37!important;
+}
+#receptionBubble.dock-npc-bubble .npc-bubble-actions{
+ gap:6px!important;margin-top:9px!important;
+}
+#receptionBubble.dock-npc-bubble .npc-bubble-actions button{
+ font-size:13px!important;
+ min-height:40px!important;
+ padding:7px 8px!important;
+}
+@media(max-width:700px){
+ #socialCaption{bottom:103px;font-size:16px;max-width:92vw}
+ #receptionBubble.dock-npc-bubble,
+ #receptionBubble.interactive-npc-bubble.dock-npc-bubble,
+ #receptionBubble.welcome-npc-bubble.dock-npc-bubble{
+  inset:auto 10px 125px auto!important;
+  left:auto!important;right:10px!important;bottom:125px!important;
+  width:min(270px,calc(100vw - 20px))!important;
+  max-width:min(270px,calc(100vw - 20px))!important;
+  padding:10px 11px!important;
+ }
+ #receptionBubble.dock-npc-bubble .npc-bubble-message{font-size:14px!important}
+ #receptionBubble.dock-npc-bubble .npc-bubble-actions button{font-size:12px!important;min-height:36px!important}
+}
+
+/* GEPE V18 — diálogos de NPC realmente ancorados à cabeça (TV, PC e celular).
+   Prevalece sobre regras legadas que mandavam as falas para o rodapé. */
+#receptionBubble,
+#receptionBubble.interactive-npc-bubble,
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble,
+#receptionBubble.npc-auto-bubble,
+.npcSpeech.npc-world-bubble {
+  position:fixed!important;
+  inset:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  width:min(344px,calc(100vw - 24px))!important;
+  min-width:0!important;
+  max-width:min(344px,calc(100vw - 24px))!important;
+  max-height:min(65dvh,410px)!important;
+  overflow:visible!important;
+  padding:13px 16px!important;
+  background:#fffdf5f8!important;
+  color:#243644!important;
+  border:2px solid #425d6c!important;
+  border-radius:13px!important;
+  box-shadow:0 5px 0 #1b405b42,0 12px 28px #0003!important;
+  font:650 17px/1.37 system-ui,sans-serif!important;
+  text-align:left!important;
+  text-shadow:none!important;
+  z-index:30!important;
+  overflow-wrap:break-word;
+  pointer-events:none!important;
+  isolation:isolate;
+  animation:npc-speech-in .16s ease-out both;
+}
+#receptionBubble.interactive-npc-bubble,
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble {
+  width:min(365px,calc(100vw - 24px))!important;
+  max-width:min(365px,calc(100vw - 24px))!important;
+  pointer-events:auto!important;
+}
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble {
+  max-height:min(70dvh,440px)!important;
+  padding:14px 17px!important;
+}
+#receptionBubble.npc-auto-bubble {
+  width:min(292px,calc(100vw - 24px))!important;
+  max-width:min(292px,calc(100vw - 24px))!important;
+}
+#receptionBubble:not([hidden]),
+.npcSpeech.npc-world-bubble:not([hidden]) {display:block;}
+#receptionBubble .npc-bubble-name,
+#receptionBubble.interactive-npc-bubble .npc-bubble-name,
+#receptionBubble.welcome-npc-bubble .npc-bubble-name,
+.npcSpeech.npc-world-bubble .npc-bubble-name {
+  display:block!important;
+  color:#135d84!important;
+  font:850 clamp(17px,1.4vw,22px)/1.2 system-ui,sans-serif!important;
+  margin:0 0 6px!important;
+  letter-spacing:0!important;
+}
+#receptionBubble .npc-bubble-message,
+#receptionBubble.interactive-npc-bubble .npc-bubble-message,
+#receptionBubble.welcome-npc-bubble .npc-bubble-message,
+.npcSpeech.npc-world-bubble .npc-bubble-message {
+  color:#223542!important;
+  font:650 clamp(16px,1.2vw,19px)/1.4 system-ui,sans-serif!important;
+  margin:0!important;
+  overflow-wrap:break-word!important;
+}
+#receptionBubble .npc-bubble-actions,
+#receptionBubble.interactive-npc-bubble .npc-bubble-actions,
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px!important;
+  margin-top:11px!important;
+}
+#receptionBubble .npc-bubble-actions button,
+#receptionBubble.interactive-npc-bubble .npc-bubble-actions button,
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions button {
+  width:100%!important;
+  min-width:0!important;
+  min-height:41px!important;
+  padding:7px 9px!important;
+  font:800 13px/1.2 system-ui,sans-serif!important;
+  border:1px solid #2e5971!important;
+  border-radius:7px!important;
+  color:#fff!important;
+  background:#2c779b!important;
+  box-shadow:none!important;
+  cursor:pointer;
+  white-space:normal!important;
+}
+#receptionBubble .npc-bubble-actions button:first-child,
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions button:first-child {
+  grid-column:1 / -1!important;
+  background:#327b57!important;
+  border-color:#256043!important;
+  font-size:14px!important;
+}
+#receptionBubble .npc-bubble-actions button:last-child,
+#receptionBubble.welcome-npc-bubble .npc-bubble-actions button:last-child {
+  background:#e5ebe9!important;
+  border-color:#a9bab9!important;
+  color:#334c56!important;
+}
+#receptionBubble .npc-bubble-actions button:focus-visible {
+  outline:3px solid #ebb94e!important;outline-offset:2px;
+}
+#receptionBubble .npc-bubble-actions button:hover {
+  filter:brightness(1.06);
+}
+
+/* Ponteiro do balão: acima, direita, esquerda ou abaixo da cabeça. */
+#receptionBubble::after,
+#receptionBubble.interactive-npc-bubble::after,
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble::after,
+.npcSpeech.npc-world-bubble::after {
+  content:''!important;
+  position:absolute!important;
+  display:block!important;
+  width:0!important;height:0!important;
+  margin:0!important;
+  background:none!important;
+  z-index:1!important;
+}
+#receptionBubble[data-placement="above"]::after,
+.npcSpeech.npc-world-bubble[data-placement="above"]::after {
+  bottom:-13px!important;top:auto!important;
+  left:calc(var(--bubble-tail,50%) - 11px)!important;right:auto!important;
+  border-left:11px solid transparent!important;
+  border-right:11px solid transparent!important;
+  border-top:13px solid #425d6c!important;border-bottom:0!important;
+}
+#receptionBubble[data-placement="below"]::after,
+.npcSpeech.npc-world-bubble[data-placement="below"]::after {
+  top:-13px!important;bottom:auto!important;
+  left:calc(var(--bubble-tail,50%) - 11px)!important;right:auto!important;
+  border-left:11px solid transparent!important;
+  border-right:11px solid transparent!important;
+  border-bottom:13px solid #425d6c!important;border-top:0!important;
+}
+#receptionBubble[data-placement="right"]::after,
+.npcSpeech.npc-world-bubble[data-placement="right"]::after {
+  top:calc(var(--bubble-tail,50%) - 11px)!important;bottom:auto!important;
+  left:-13px!important;right:auto!important;
+  border-top:11px solid transparent!important;border-bottom:11px solid transparent!important;
+  border-right:13px solid #425d6c!important;border-left:0!important;
+}
+#receptionBubble[data-placement="left"]::after,
+.npcSpeech.npc-world-bubble[data-placement="left"]::after {
+  top:calc(var(--bubble-tail,50%) - 11px)!important;bottom:auto!important;
+  right:-13px!important;left:auto!important;
+  border-top:11px solid transparent!important;border-bottom:11px solid transparent!important;
+  border-left:13px solid #425d6c!important;border-right:0!important;
+}
+#receptionBubble[hidden],
+.npcSpeech.npc-world-bubble[hidden],
+body.menu-open .npcSpeech,body.slides-open .npcSpeech {display:none!important}
+#socialCaption {display:none!important}
+
+/* Janelas de aprendizagem permanecem janelas, mas recebem acabamento consistente. */
+#conversation:not(.door-question):not(.fruit-dialog),#lesson {
+  background:#fdfcf5!important;
+  border:2px solid #456576!important;
+  border-radius:15px!important;
+  box-shadow:0 15px 45px #0004!important;
+}
+#conversation h2,#lesson h2 {color:#174e70!important}
+#dialogActions button,#lessonActions button {
+  border-radius:8px!important;
+  box-shadow:none!important;
+}
+@keyframes npc-speech-in{
+ from{opacity:.4;scale:.985}to{opacity:1;scale:1}
+}
+@media(max-width:700px){
+ #receptionBubble,
+ #receptionBubble.interactive-npc-bubble,
+ #receptionBubble.interactive-npc-bubble.welcome-npc-bubble,
+ #receptionBubble.npc-auto-bubble,
+ .npcSpeech.npc-world-bubble {
+   width:min(275px,calc(100vw - 20px))!important;
+   max-width:min(275px,calc(100vw - 20px))!important;
+   padding:10px 12px!important;
+   max-height:min(58dvh,340px)!important;
+ }
+ #receptionBubble .npc-bubble-name,
+ .npcSpeech.npc-world-bubble .npc-bubble-name {font-size:17px!important}
+ #receptionBubble .npc-bubble-message,
+ #receptionBubble.interactive-npc-bubble .npc-bubble-message,
+ #receptionBubble.welcome-npc-bubble .npc-bubble-message,
+ .npcSpeech.npc-world-bubble .npc-bubble-message {font-size:15px!important}
+ #receptionBubble .npc-bubble-actions button,
+ #receptionBubble.welcome-npc-bubble .npc-bubble-actions button {min-height:35px!important;font-size:12px!important;padding:6px!important}
+}
+
+/* V20 — interface de fala compacta, sem tapar as pessoas ao redor. */
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble {
+  width:min(370px,calc(100vw - 24px))!important;
+  max-width:min(370px,calc(100vw - 24px))!important;
+  min-width:0!important;
+  padding:11px 13px!important;
+  border-radius:11px!important;
+}
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-name {
+  font:850 19px/1.15 system-ui,sans-serif!important;
+  margin-bottom:4px!important;
+}
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-message {
+  font:650 16px/1.31 system-ui,sans-serif!important;
+}
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-actions {
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:5px!important;
+  margin-top:9px!important;
+}
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-actions button,
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-actions button:first-child,
+#receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-actions button:last-child {
+  grid-column:auto!important;
+  min-height:41px!important;
+  padding:5px 5px!important;
+  font:800 12px/1.18 system-ui,sans-serif!important;
+  white-space:normal!important;
+}
+.npcSpeech.npc-world-bubble {
+  width:min(275px,calc(100vw - 20px))!important;
+  max-width:min(275px,calc(100vw - 20px))!important;
+  padding:10px 13px!important;
+}
+.npcSpeech.npc-world-bubble .npc-bubble-name {
+  font-size:18px!important;margin-bottom:3px!important;
+}
+.npcSpeech.npc-world-bubble .npc-bubble-message {
+  font-size:16px!important;line-height:1.3!important;
+}
+@media(max-width:700px){
+ #receptionBubble.interactive-npc-bubble.welcome-npc-bubble {
+  width:min(295px,calc(100vw - 20px))!important;
+  max-width:min(295px,calc(100vw - 20px))!important;
+  padding:9px 11px!important;
+ }
+ #receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-name {font-size:17px!important}
+ #receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-message {font-size:14px!important}
+ #receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-actions {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ #receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-actions button:first-child {
+  grid-column:1/-1!important;
+ }
+ #receptionBubble.interactive-npc-bubble.welcome-npc-bubble .npc-bubble-actions button {font-size:12px!important}
+ .npcSpeech.npc-world-bubble {max-width:min(230px,calc(100vw - 20px))!important;padding:9px 11px!important}
+ .npcSpeech.npc-world-bubble .npc-bubble-message {font-size:14px!important}
+}
+
+/* V22 — Retrato real do AISLAN durante a corrida, sem alterar a câmera do jogo. */
+#sprintFaceFrame{
+ position:fixed;
+ top:88px;
+ left:16px;
+ width:142px;
+ height:142px;
+ box-sizing:border-box;
+ border:3px solid #497086;
+ outline:2px solid #edf7f9;
+ border-radius:11px;
+ background:transparent;
+ box-shadow:0 7px 24px #0005;
+ pointer-events:none;
+ z-index:46;
+ overflow:visible;
+}
+#sprintFaceFrame[hidden]{display:none!important}
+#sprintFaceFrame>span{
+ position:absolute;
+ left:-3px;
+ right:-3px;
+ bottom:-26px;
+ height:24px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:0 0 7px 7px;
+ background:#264c63;
+ color:#fff;
+ font:800 11px/1.2 system-ui,sans-serif;
+ letter-spacing:.3px;
+ text-align:center;
+ text-shadow:0 1px 2px #0004;
+}
+@media(max-width:700px){
+ #sprintFaceFrame{top:73px;left:10px;width:110px;height:110px;border-width:2px}
+ #sprintFaceFrame>span{font-size:9px;bottom:-22px;height:21px}
+}
+
+/* V24: remover cartão GEPE do canto, sem mexer em ajuda ou menu principal. */
+body:not(.booting) > header, body > header {display:none!important}
+#audioCredits{
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  width:min(345px,85vw);
+  border:1px solid #a9bfc9;
+  border-radius:8px;
+  background:#f5f8fa;
+  padding:7px 11px;
+  color:#294c5d;
+  font:500 11px/1.45 system-ui,sans-serif;
+  box-shadow:0 5px 15px #0002;
+  z-index:10;
+}
+#audioCredits summary{cursor:pointer;font-weight:700;}
+#audioCredits p{margin:7px 0 3px;}
+#audioCredits a{color:#155c8a;text-decoration:underline;}
+/* V49: somente avisos AZUIS discretos embaixo, jamais janelas centrais. */
+#objective{
+ position:fixed!important;top:auto!important;bottom:82px!important;left:50%!important;
+ transform:translateX(-50%)!important;
+ width:max-content!important;min-width:220px!important;
+ max-width:min(750px,calc(100vw - 32px))!important;
+ max-height:min(35vh,250px)!important;overflow-y:auto!important;
+ box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ gap:8px!important;
+ padding:11px 17px!important;
+ border:1px solid #8cc2ef!important;border-radius:7px!important;
+ background:#175f93f2!important;color:#fff!important;
+ font:600 14px/1.4 system-ui,sans-serif!important;
+ text-align:center!important;
+ box-shadow:0 7px 19px #102f4770!important;z-index:60!important;
+ pointer-events:none!important;
+}
+#objective[hidden]{display:none!important}
+#objective.hud-choices{pointer-events:auto!important;width:min(700px,calc(100vw - 32px))!important}
+#objective .hud-message{display:block;width:100%;font-size:14px;line-height:1.42}
+#objective .hud-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%}
+#objective .hud-buttons button{
+ pointer-events:auto!important;border:1px solid #a7d4f1!important;
+ background:#0b4679!important;color:#fff!important;
+ padding:6px 10px!important;min-height:34px!important;
+ border-radius:4px!important;font:700 12px/1.15 system-ui,sans-serif!important;
+ text-shadow:none!important;box-shadow:none!important;cursor:pointer;
+}
+#objective .hud-buttons button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#conversation,#lesson{display:none!important}
+@media(max-width:850px){
+ #objective{bottom:160px!important;max-width:calc(100vw - 24px)!important;
+  padding:9px 12px!important;font-size:12px!important;max-height:27vh!important}
+ #objective .hud-message{font-size:12px}
+ #objective .hud-buttons button{font-size:11px!important;padding:6px 8px!important}
+}
+/* Trilha opcional no player oficial, visível, mantendo YouTube e controles. */
+#youtubeMusicToggle{
+ position:fixed;top:20px;right:190px;z-index:12;
+ display:flex;align-items:center;justify-content:center;
+ min-height:44px;padding:8px 14px;border:2px solid #476078!important;
+ background:#e5e1d4;color:#204f71;font-weight:800;font-size:13px;
+ text-decoration:none;cursor:pointer;
+}
+#youtubeMusicToggle.playing{background:#d3e9e2;border-color:#346c60!important}
+#youtubeMusicPanel{
+ position:fixed;top:78px;right:16px;z-index:40;
+ display:flex;flex-direction:column;gap:7px;
+ width:min(380px,calc(100vw - 24px));max-height:min(79dvh,410px);
+ padding:12px;background:#f5f2e9;
+ border:2px solid #486174;box-shadow:0 14px 38px #071c2780;
+ color:#243a4a;font:600 12px/1.4 system-ui,sans-serif;
+}
+#youtubeMusicPanel[hidden]{display:none!important}
+#youtubeMusicPanel .yt-music-header{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ color:#175a80;font-size:15px;
+}
+#youtubeMusicClose{border:1px solid #8ea8b5!important;background:#e8eff2;
+ font-size:17px;min-width:34px;min-height:31px;cursor:pointer}
+#youtubeMusicPanel .yt-music-title{font-size:12px;line-height:1.25}
+#youtubeMusicMount iframe{display:block;width:100%;height:230px;min-height:200px;
+ background:#17232b;border:0}
+#youtubeMusicPanel p{font-size:11px;line-height:1.35;margin:0;color:#455e70}
+#youtubeMusicPanel a{font-size:12px;color:#fff;text-decoration:none}
+#youtubeMusicExternal{display:block;text-align:center;background:#176a94;color:#fff;
+ border:1px solid #074f72;border-radius:4px;padding:9px 12px;font-weight:800}
+#youtubeMusicExternal:hover{background:#0d507a}
+#youtubeMusicPanel small{display:block;font-size:10px;line-height:1.35;color:#526778}
+/* V55: um único ícone compacto de áudio, sem botões YouTube. */
+#soundQuick{
+  position:fixed!important;right:76px!important;top:20px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:44px!important;height:44px!important;min-width:44px!important;
+  padding:0!important;border:2px solid #476077!important;
+  background:#e8e6db!important;font:23px/1 system-ui,sans-serif!important;
+  box-shadow:none!important;z-index:13!important;
+}
+#soundQuick[aria-pressed=false]{background:#c7ced0!important;opacity:.82}
+#musicToggle[hidden]{display:none!important}
+@media(max-width:600px){#soundQuick{top:12px!important;right:65px!important;width:43px!important;height:43px!important}}
+@media(max-width:850px){
+ #youtubeMusicToggle{top:65px;right:12px;height:37px;min-height:37px;
+ padding:6px 9px;font-size:11px;z-index:20}
+ #youtubeMusicPanel{top:110px;right:8px;width:min(330px,calc(100vw - 16px));
+ padding:9px;max-height:calc(100dvh - 127px);overflow-y:auto}
+ #youtubeMusicMount iframe{height:205px;min-height:200px}
+}
+.driving-panel{position:fixed;left:50%;bottom:115px;transform:translateX(-50%);z-index:14;display:flex;align-items:center;gap:14px;padding:11px 16px;border:1px solid #819b9f;border-radius:12px;background:#12313ded;color:#fff;max-width:min(90vw,720px);font:14px Arial,sans-serif;box-shadow:0 4px 16px #0003}
+.driving-panel[hidden]{display:none}.driving-panel strong{white-space:nowrap;font-size:21px}.driving-panel button{background:#e8eadf;color:#173f46;border:0;border-radius:7px;padding:10px;white-space:nowrap;touch-action:none}
+@media(max-width:650px){.driving-panel{bottom:175px;gap:8px;padding:8px 10px}.driving-panel span{font-size:11px}.driving-panel strong{font-size:17px}}

@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Prévia técnica ESDE 3</title><style>body{margin:0;background:#dad8d4;font-family:Arial}#detail{position:absolute;top:8px;left:8px;padding:7px;background:white}</style><div id="detail">Carregando…</div><script type="module">
+import * as T from './three.module.js';import {replaceTributeFigure} from './memorial-model.js?v=99';
+const params=new URLSearchParams(location.search),phase=params.get('phase')||'waiting';
+const t=Number(params.get('t')||'2');
+const scene=new T.Scene();scene.background=new T.Color('#e7e3dc');
+scene.add(new T.HemisphereLight(0xffffff,0xb1a89a,2));
+const sun=new T.DirectionalLight(0xffffff,2.6);sun.position.set(2,4,5);scene.add(sun);
+const camera=new T.PerspectiveCamera(38,innerWidth/innerHeight,.1,30);
+camera.position.set(0,1.32,5.4);camera.lookAt(0,1.15,0);
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;document.body.append(renderer.domElement);
+function cube(x,y,z,w,h,d,color){const o=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color}));o.position.set(x,y,z);scene.add(o);return o;}
+cube(0,-.025,0,4,.05,4,'#c7c6c2');
+const g=new T.Group();g.scale.set(.94,.95,.94);scene.add(g);
+if(phase==='waiting'){
+ g.position.y=-.204;
+ cube(0,.36,-.23,.95,.29,.86,'#aa8964');
+ cube(0,.26,-.48,.95,.68,.12,'#aa8964');
+ for(const x of [-.37,.37])for(const z of [-.53,.04])cube(x,.14,z,.11,.28,.12,'#987957');
+}else if(['step','center','wave','light'].includes(phase)){
+ g.position.y=.4;
+ cube(0,.20,0,2,.4,2,'#806048');
+}
+document.querySelector('#detail').textContent='Preparando modelo';
+await replaceTributeFigure(g);
+if(phase==='waiting'){g.memorialPose('waiting',0,.016);}
+else{for(let i=0;i<70;i++)g.memorialPose('rise',1,.016);
+  for(let i=0;i<60;i++)g.memorialPose(phase,t+i*.016,.016);}
+const sk=g.memorial3D?.skinned;if(sk){
+ scene.updateMatrixWorld(true);sk.skeleton.update();sk.computeBoundingBox();
+ const bounds=sk.boundingBox.clone().applyMatrix4(sk.matrixWorld);
+ const v={phase,parts:g.memorial3D.propTriangles,propsVisible:g.memorial3D.accessories.visible,scale:g.memorial3D.holder.scale.x,
+  minY:+bounds.min.y.toFixed(3),maxY:+bounds.max.y.toFixed(3)};
+ document.querySelector('#detail').textContent=JSON.stringify(v);window.testInfo=v;
+}
+function frame(){requestAnimationFrame(frame);renderer.render(scene,camera)}frame();
+window.preview={g,scene,camera,renderer};
+</script>
