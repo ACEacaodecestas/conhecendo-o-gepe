@@ -1,0 +1,5 @@
+# Hatchable project manifest. This file marks the folder as a
+# Hatchable project and declares the services it uses.
+# Reference: https://hatchable.com/docs/developers/config
+name = "Conhecendo o GEPE V14 — Fase A Online"
+description = "Versão independente e online do GEPE V14 original com melhorias de iluminação, sombras e materiais de cenário"
